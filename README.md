@@ -1,34 +1,29 @@
 # tradingje
 
-**A deterministic, quantitative research and paper-trading system for US equities.**
+**A paper-trading bot that rebalances a small US stock portfolio once a quarter.**
 
-tradingje scans the eligible trading universe on measurable price/volume behaviour, scores candidates with rule-based technical engines, gates every candidate through code-level risk controls, paper-trades what survives, and measures outcomes to calibrate confidence into probability. Same bars in, same score out — every decision is reproducible.
-
-## Signals are rule-based, not AI-generated
-
-A common misconception about systems like this is that an LLM decides the trades. It doesn't. Every score, direction, and trade decision here comes from a deterministic technical engine — no AI/LLM influences a signal in any way. Optional LLM integrations exist purely for narrative/reporting features, entirely outside the decision path, and the system keeps producing signals with every one of them switched off.
+tradingje compares two simple, rule-based portfolios side by side with no real money at risk. Same market data and filings in, same holdings out: every decision is deterministic and reproducible. There is no AI or LLM anywhere in the decision path.
 
 ## What it does
 
-- Scans a broad, market-sourced universe of US equities (no static watchlist) on measurable technical criteria.
-- Runs a suite of independent, rule-based technical engines, each producing a directional signal candidate.
-- Applies risk gates and vetoes before any candidate reaches a paper-trading book.
-- Executes and tracks outcomes on a paper (simulated) broker — no real capital is at risk.
-- Feeds outcomes back into a calibration loop that scores how well past confidence predicted real results.
+- Rebalances two simulated books on a fixed quarterly calendar, whole shares only.
+- Runs one book as a control and the other with an extra company-quality screen, so the gap between them measures what the screen adds.
+- Executes on a simulated broker (fees and slippage modelled). Nothing ever sends an order to a real venue.
+- Keeps an auditable ledger of every order, fill and cash movement, with equity curves stored daily.
+- Serves a web dashboard: overview, orders, account, calendar, performance, a weekly digest, CSV exports and an operations page.
 
-## Status: validation phase
+## Status
 
-This is a research and validation system, not a live trading product. A deliberately strict multi-criteria gate — spanning trade count, time-in-market, and risk-adjusted performance — has to be cleared before the system would even be *eligible* to consider real capital, and that gate has not been cleared. Everything running today trades on paper.
+A research and validation system, not a trading product. Everything runs on paper.
 
 ## Stack
 
-Python · FastAPI · Celery · PostgreSQL · Redis · Next.js · Docker.
+Python, FastAPI, Celery, PostgreSQL, Redis, Next.js, Docker. Deployed on Vercel with scheduled functions.
 
 ## What this repository is (and isn't)
 
-This is a **public architecture showcase**, not the application source. It describes what the system does and how it's put together at a level that's useful for understanding the engineering, without exposing the actual trading logic.
+A **public showcase**, not the application source. It shows the system's shape and safety posture, not its rules, thresholds or results.
 
-- ❌ No strategy internals, signal thresholds, model configuration, backtest results, credentials, or broker/exchange integration details.
-- ✅ Only the system's shape, its safety posture, and why it's built the way it is.
-
-See [`ARCHITECTURE.md`](./ARCHITECTURE.md) for the component-level view.
+- `ARCHITECTURE.md`: the component view.
+- `VERSIONS.md`: version numbers and recent changes.
+- `assets/screenshots/`: dashboard screenshots go here.
